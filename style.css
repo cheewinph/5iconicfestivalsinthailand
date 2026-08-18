@@ -1,0 +1,119 @@
+/* ตั้งค่าพื้นหลังหลักให้มีสีสันไล่ระดับ (Gradient) เพื่อขับเน้นความเป็นกระจก */
+body {
+    margin: 0;
+    padding: 60px 20px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* สร้างดวงสีแบบเบลอเป็นพื้นหลัง เพื่อให้เอฟเฟกต์กระจกดูมีมิติมากขึ้น */
+body::before,
+body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(60px);
+    /* ทำให้ดวงสีเบลอ */
+}
+
+body::before {
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 105, 180, 0.5);
+    /* สีชมพู */
+    top: -50px;
+    left: -100px;
+}
+
+body::after {
+    width: 450px;
+    height: 450px;
+    background: rgba(100, 200, 255, 0.5);
+    /* สีฟ้า */
+    bottom: -100px;
+    right: -100px;
+}
+
+/* ตกแต่งหัวข้อหลัก (กล่องกระจก) */
+#main-title {
+    background: rgba(255, 255, 255, 0.25);
+    /* สีขาวโปร่งแสง */
+    backdrop-filter: blur(15px);
+    /* เอฟเฟกต์กระจกฝ้าเบลอฉากหลัง */
+    -webkit-backdrop-filter: blur(15px);
+    /* สำหรับ Safari */
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    /* ขอบกระจกบางๆ */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    /* เงานุ่มๆ */
+    border-radius: 20px;
+    padding: 20px 40px;
+    font-size: 2.2rem;
+    color: #fff;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+    text-align: center;
+    z-index: 1;
+}
+
+/* ตกแต่งย่อหน้าคำอธิบาย (กล่องกระจก) */
+.description {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    padding: 25px 35px;
+    max-width: 600px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 40px;
+    z-index: 1;
+}
+
+/* จัดรูปแบบรายการเทศกาล */
+#festival-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 550px;
+    z-index: 1;
+}
+
+/* ตกแต่งแต่ละรายการด้วยเอฟเฟกต์กระจก */
+.festival-item {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.05);
+    border-radius: 15px;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #34495e;
+    transition: all 0.3s ease;
+}
+
+/* ลูกเล่นเมื่อนำเมาส์ไปชี้: ให้กระจกสว่างขึ้นและลอยขึ้นเล็กน้อย */
+.festival-item:hover {
+    background: rgba(255, 255, 255, 0.45);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}

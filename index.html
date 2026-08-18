@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>5 Iconic Festivals in Thailand</title>
+    <!-- เพิ่มบรรทัดนี้ลงไปเพื่อเชื่อม CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="page-body">
+
+    <h1 id="main-title" class="header">5 Iconic Festivals in Thailand</h1>
+
+    <p class="description">Thailand is known for its vibrant and colorful festivals that are celebrated throughout the
+        year. These festivals offer a unique glimpse into the country's rich culture and traditions. Here are five of
+        the most iconic festivals in Thailand.</p>
+
+    <ul id="festival-list">
+        <li class="festival-item">Songkran Festival (Water Festival)</li>
+        <li class="festival-item">Loy Krathong (Festival of Lights)</li>
+        <li class="festival-item">Yi Peng (Lantern Festival)</li>
+        <li class="festival-item">Phi Ta Khon (Ghost Festival)</li>
+        <li class="festival-item">Boon Bang Fai (Rocket Festival)</li>
+        <!-- ปุ่มสับเปลี่ยนรายการที่ตกแต่งแบบ inline style เรียบร้อยแล้ว -->
+        <div style="text-align: center; margin-top: 40px; position: relative; z-index: 10;">
+            <button id="shuffle-btn" style="
+        background-color: #b30000; 
+        color: #ffffff; 
+        border: none; 
+        padding: 12px 28px; 
+        font-size: 1rem; 
+        font-weight: bold; 
+        border-radius: 50px; 
+        cursor: pointer; 
+        box-shadow: 0 4px 15px rgba(179, 0, 0, 0.3); 
+        transition: all 0.3s ease;
+      " onmouseover="this.style.backgroundColor='#d60000'; this.style.transform='scale(1.05)';"
+                onmouseout="this.style.backgroundColor='#b30000'; this.style.transform='scale(1)';">
+                🔀 สลับลำดับเทศกาล (Shuffle)
+            </button>
+        </div>
+
+        <!-- สคริปต์ JavaScript สำหรับการทำงาน -->
+        <script>
+            document.getElementById('shuffle-btn').addEventListener('click', function () {
+                const list = document.getElementById('festival-list');
+                const items = Array.from(list.children);
+
+                // อัลกอริทึม Fisher-Yates สำหรับการสุ่มลำดับแบบมีประสิทธิภาพ
+                for (let i = items.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [items[i], items[j]] = [items[j], items[i]];
+                }
+
+                // ล้างข้อมูลเดิมและใส่ลิสต์ใหม่ที่ผ่านการสลับแล้วกลับเข้าไป
+                list.innerHTML = '';
+                items.forEach(item => list.appendChild(item));
+            });
+        </script>
+
+    </ul>
+
+</body>
+
+</html>
